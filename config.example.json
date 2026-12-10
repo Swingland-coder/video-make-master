@@ -1,0 +1,59 @@
+{
+  "_readme": "复制为 config.local.json 后按需修改；config.local.json 已在 .gitignore 中，不会被提交。所有字段都可以用环境变量覆盖，见 docs/CONFIGURATION.md。",
+
+  "llm": {
+    "_note": "任何 OpenAI 兼容的 chat/completions 接口都可以。vision 需要模型支持图片输入。",
+    "baseURL": "https://api.openai.com/v1",
+    "apiKeyEnv": "OPENAI_API_KEY",
+    "_可选凭据文件": "credentialsFile: \"~/.config/video-make-master/credentials\"（文件里写一行 OPENAI_API_KEY: sk-...）；不设则只读环境变量 VW_API_KEY / <apiKeyEnv>",
+    "vision": { "model": "gpt-4o-mini", "maxTokens": 6000, "timeoutMs": 240000 },
+    "text": { "model": "gpt-4o-mini", "maxTokens": 8000, "timeoutMs": 300000 }
+  },
+
+  "tts": {
+    "_note": "engine=say 用 macOS 自带语音（默认 Tingting）。非 macOS 或想要更好的音色时用 engine=command：把 {text}、{out} 替换成实际文本与输出文件路径后执行，输出任意 ffmpeg 能读的音频即可。",
+    "engine": "say",
+    "voice": "Tingting",
+    "rate": 200,
+    "_command示例_edge-tts": {
+      "engine": "command",
+      "ext": "mp3",
+      "command": ["edge-tts", "--voice", "zh-CN-XiaoxiaoNeural", "--text", "{text}", "--write-media", "{out}"]
+    },
+    "_command示例_piper": {
+      "engine": "command",
+      "ext": "wav",
+      "command": ["sh", "-c", "printf '%s' \"$1\" | piper --model zh_CN-huayan-medium --output_file \"$2\"", "sh", "{text}", "{out}"]
+    },
+    "_command示例_OpenAI_TTS": {
+      "_note": "需要 jq 与 curl。文本通过位置参数 $1 传入，不要把 {text} 拼进脚本字符串（会被文本里的引号、换行破坏）。",
+      "engine": "command",
+      "ext": "mp3",
+      "command": [
+        "sh", "-c",
+        "jq -Rs '{model:\"tts-1\",voice:\"alloy\",input:.}' \"$1\" | curl -sS -o \"$2\" -H \"Authorization: Bearer $OPENAI_API_KEY\" -H 'Content-Type: application/json' -d @- https://api.openai.com/v1/audio/speech",
+        "sh", "{text}", "{out}"
+      ]
+    }
+  },
+
+  "render": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "concurrency": 4,
+    "_note": "browserExecutable 留空时由 Remotion 自动下载 Chrome Headless Shell；也可用环境变量 VW_BROWSER_EXECUTABLE 指定已有浏览器。",
+    "browserExecutable": null,
+    "gl": "angle"
+  },
+
+  "timing": {
+    "lead": 0.25,
+    "gap": 0.18,
+    "hold": 1.0,
+    "settle": 0.6,
+    "anchorAdvance": 0.12,
+    "tail": 1.2,
+    "subtitleMaxChars": 18
+  }
+}

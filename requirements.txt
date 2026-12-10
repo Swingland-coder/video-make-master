@@ -1,0 +1,6 @@
+# video-make-master 的 Python 依赖（lib/*.py）
+# 安装：pip3 install -r requirements.txt
+numpy>=1.24          # 帧差、分位数（footage.py / screens.py）
+Pillow>=10.0         # 读帧、画总览图
+pdfplumber>=0.10     # PDF 正文与图片框（ingest_pdf.py）
+pypdfium2>=4.25      # PDF 页面 2x 渲染（ingest_pdf.py）

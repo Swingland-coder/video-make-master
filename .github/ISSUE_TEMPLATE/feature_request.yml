@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest a shot, a rule, a mode or a workflow improvement
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        video-make-master is deliberately small: one CLI, a few compilers, a set of shots.
+        The best feature requests name the video you could not make.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What video are you trying to make, and what stops you?
+      description: Concrete cases beat abstract wishes. "A launch recap where the product name appears mid-sentence" is useful; "better transitions" is not.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like to happen
+      description: If you have a shape in mind — a new shot, a script field, a command — describe it.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Explainer mode / shots
+        - Cut mode
+        - Commentary mode
+        - Demo mode
+        - Validators
+        - TTS / audio
+        - Rendering / performance
+        - Platform support
+        - Docs
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds you tried
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - label: I would like to open a PR (see CONTRIBUTING.md)

@@ -1,0 +1,36 @@
+# 依赖与构建产物
+node_modules/
+.cache/
+.cache-home/
+*.tsbuildinfo
+
+# 本地私有配置（不要提交）
+config.local.json
+.env
+.env.*
+!.env.example
+
+# 素材：体积大且可按校验和重新下载，见 scripts/fetch-assets.mjs
+assets/music/*.mp3
+remotion/public/fonts/*.ttf
+remotion/public/fonts/*.otf
+
+# 运行产物
+out/
+snap/
+voice/
+footage/
+screens/
+*.log
+.vw/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 临时工程目录（示例工程请放 examples/ 并显式 add）
+/tmp-*/
+playground/

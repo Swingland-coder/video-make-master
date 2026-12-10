@@ -1,0 +1,26 @@
+{
+  "llm": {
+    "baseURL": "https://api.openai.com/v1",
+    "apiKeyEnv": "OPENAI_API_KEY",
+    "vision": { "model": "gpt-4o-mini", "maxTokens": 6000, "timeoutMs": 240000 },
+    "text": { "model": "gpt-4o-mini", "maxTokens": 8000, "timeoutMs": 300000 }
+  },
+  "tts": { "engine": "say", "voice": "Tingting", "rate": 200 },
+  "render": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "concurrency": 4,
+    "browserExecutable": null,
+    "gl": "angle"
+  },
+  "timing": {
+    "lead": 0.25,
+    "gap": 0.18,
+    "hold": 1.0,
+    "settle": 0.6,
+    "anchorAdvance": 0.12,
+    "tail": 1.2,
+    "subtitleMaxChars": 18
+  }
+}

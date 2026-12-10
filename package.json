@@ -1,0 +1,41 @@
+{
+  "name": "video-make-master",
+  "version": "1.0.0",
+  "description": "Agent Skill that turns articles, PDFs, talks and screen recordings into narrated videos (Remotion render + pluggable TTS).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "keywords": [
+    "agent-skill",
+    "claude-code",
+    "codex",
+    "remotion",
+    "video",
+    "tts",
+    "explainer-video",
+    "video-editing"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Swingland-coder/video-make-master.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Swingland-coder/video-make-master/issues"
+  },
+  "homepage": "https://github.com/Swingland-coder/video-make-master#readme",
+  "scripts": {
+    "doctor": "node bin/vw.mjs doctor",
+    "fetch-assets": "node scripts/fetch-assets.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.543",
+    "@remotion/renderer": "^4.0.543",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.543"
+  }
+}
