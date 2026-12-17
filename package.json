@@ -32,7 +32,7 @@
     "test": "node scripts/test.mjs"
   },
   "dependencies": {
-    "@remotion/bundler": "^4.0.543",
+    "@remotion/bundler": "^4.0.550",
     "@remotion/renderer": "^4.0.543",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
